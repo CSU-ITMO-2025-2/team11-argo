@@ -1,0 +1,12 @@
+# =============================================================================
+# Namespace для Chaos Testing
+# =============================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team11-chaos
+  labels:
+    app.kubernetes.io/part-of: team11
+    environment: chaos
+    chaos-testing: enabled
+

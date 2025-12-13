@@ -1,0 +1,43 @@
+# =============================================================================
+# Yamllint Configuration
+# =============================================================================
+
+extends: default
+
+rules:
+  # Длина строки для Kubernetes манифестов
+  line-length:
+    max: 200
+    level: warning
+    
+  # Отступы
+  indentation:
+    spaces: 2
+    indent-sequences: true
+    
+  # Комментарии
+  comments:
+    require-starting-space: true
+    min-spaces-from-content: 1
+    
+  # Пустые строки
+  empty-lines:
+    max: 2
+    max-start: 0
+    max-end: 1
+    
+  # Кавычки
+  quoted-strings:
+    quote-type: any
+    
+  # Truthy значения
+  truthy:
+    allowed-values: ['true', 'false', 'yes', 'no']
+    check-keys: false
+
+ignore: |
+  .git/
+  node_modules/
+  vendor/
+  **/charts/**
+

@@ -1,0 +1,43 @@
+# =============================================================================
+# Values для api-gateway
+# =============================================================================
+
+image:
+  repository: ghcr.io/csu-itmo-2025-2/team11-argo/api-gateway
+  tag: latest
+  pullPolicy: Always
+
+replicaCount: 2
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+service:
+  type: LoadBalancer
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+  hosts:
+    - host: api.team11.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+env:
+  - name: APP_ENV
+    value: "production"
+  - name: LLAMATOR_MCP_URL
+    value: "http://llamator-mcp:8080"
+  - name: HELM_SERVICE_URL
+    value: "http://helm-service:8080"
+

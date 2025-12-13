@@ -1,0 +1,22 @@
+# =============================================================================
+# Service для llamator-mcp
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: llamator-mcp
+  labels:
+    app: llamator-mcp
+    app.kubernetes.io/name: llamator-mcp
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/part-of: team11
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
+  selector:
+    app: llamator-mcp
+

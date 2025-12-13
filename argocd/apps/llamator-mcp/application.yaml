@@ -1,0 +1,50 @@
+# =============================================================================
+# ArgoCD Application для llamator-mcp сервиса
+# =============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: llamator-mcp
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: llamator-mcp
+    app.kubernetes.io/part-of: team11
+  # Автоматическое удаление ресурсов при удалении Application
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: team11
+  
+  source:
+    # Репозиторий с манифестами
+    repoURL: https://github.com/CSU-ITMO-2025-2/team11-argo.git
+    targetRevision: main
+    path: manifests/llamator-mcp
+    
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: team11-prod
+    
+  # Политика синхронизации
+  syncPolicy:
+    automated:
+      # Автоматический sync при изменениях в Git
+      prune: true
+      # Автоматическое исправление drift
+      selfHeal: true
+      # Разрешить пустые ресурсы
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
+        
+  # Настройки health check
+  revisionHistoryLimit: 10
+

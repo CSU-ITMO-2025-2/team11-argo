@@ -1,0 +1,22 @@
+# =============================================================================
+# Service для helm-service
+# =============================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: helm-service
+  labels:
+    app: helm-service
+    app.kubernetes.io/name: helm-service
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/part-of: team11
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+      protocol: TCP
+  selector:
+    app: helm-service
+

@@ -1,0 +1,40 @@
+# =============================================================================
+# Values для llamator-mcp
+# =============================================================================
+# Этот файл обновляется CI при сборке нового образа
+# =============================================================================
+
+image:
+  repository: ghcr.io/csu-itmo-2025-2/team11-argo/llamator-mcp
+  tag: latest
+  pullPolicy: Always
+
+replicaCount: 2
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: false
+  # className: nginx
+  # hosts:
+  #   - host: llamator-mcp.example.com
+  #     paths:
+  #       - path: /
+  #         pathType: Prefix
+
+env:
+  - name: APP_ENV
+    value: "production"
+  - name: LOG_LEVEL
+    value: "info"
+

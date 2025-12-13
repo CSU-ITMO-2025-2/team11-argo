@@ -1,0 +1,43 @@
+# =============================================================================
+# ArgoCD Application для helm-service
+# =============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helm-service
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: helm-service
+    app.kubernetes.io/part-of: team11
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: team11
+  
+  source:
+    repoURL: https://github.com/CSU-ITMO-2025-2/team11-argo.git
+    targetRevision: main
+    path: manifests/helm-service
+    
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: team11-prod
+    
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+      allowEmpty: false
+    syncOptions:
+      - CreateNamespace=true
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
+        
+  revisionHistoryLimit: 10
+

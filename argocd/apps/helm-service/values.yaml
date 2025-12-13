@@ -1,0 +1,27 @@
+# =============================================================================
+# Values для helm-service
+# =============================================================================
+
+image:
+  repository: ghcr.io/csu-itmo-2025-2/team11-argo/helm-service
+  tag: latest
+  pullPolicy: Always
+
+replicaCount: 1
+
+resources:
+  limits:
+    cpu: 300m
+    memory: 256Mi
+  requests:
+    cpu: 50m
+    memory: 64Mi
+
+service:
+  type: ClusterIP
+  port: 8080
+
+env:
+  - name: APP_ENV
+    value: "production"
+

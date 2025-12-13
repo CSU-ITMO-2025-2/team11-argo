@@ -1,0 +1,73 @@
+# =============================================================================
+# ArgoCD Project для team11
+# =============================================================================
+# AppProject группирует приложения и определяет разрешения
+# =============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: team11
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: "Team11 Project - Llamator MCP and related services"
+  
+  # Разрешенные source репозитории
+  sourceRepos:
+    - 'https://github.com/CSU-ITMO-2025-2/team11-argo.git'
+    - 'https://github.com/CSU-ITMO-2025-2/team11-llamator-mcp.git'
+    - 'https://github.com/CSU-ITMO-2025-2/team11-helm.git'
+    # Добавьте свой репозиторий
+    - '*'  # Для разработки можно использовать wildcard
+    
+  # Разрешенные destinations (куда можно деплоить)
+  destinations:
+    # Production namespace
+    - namespace: team11-prod
+      server: https://kubernetes.default.svc
+    # Staging namespace  
+    - namespace: team11-staging
+      server: https://kubernetes.default.svc
+    # Development namespace
+    - namespace: team11-dev
+      server: https://kubernetes.default.svc
+    # Chaos testing namespace
+    - namespace: team11-chaos
+      server: https://kubernetes.default.svc
+    # ArgoCD namespace для ApplicationSets
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+      
+  # Разрешенные ресурсы кластера
+  clusterResourceWhitelist:
+    - group: ''
+      kind: Namespace
+    - group: 'rbac.authorization.k8s.io'
+      kind: ClusterRole
+    - group: 'rbac.authorization.k8s.io'
+      kind: ClusterRoleBinding
+      
+  # Разрешенные namespace ресурсы
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+      
+  # Роли внутри проекта
+  roles:
+    - name: developer
+      description: "Developer access"
+      policies:
+        - p, proj:team11:developer, applications, get, team11/*, allow
+        - p, proj:team11:developer, applications, sync, team11/*, allow
+      groups:
+        - team11-developers
+        
+    - name: admin
+      description: "Admin access"
+      policies:
+        - p, proj:team11:admin, applications, *, team11/*, allow
+        - p, proj:team11:admin, repositories, *, team11/*, allow
+      groups:
+        - team11-admins
+

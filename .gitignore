@@ -1,0 +1,89 @@
+# =============================================================================
+# Git Ignore
+# =============================================================================
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Kubernetes
+*.kubeconfig
+kubeconfig
+*.pem
+*.key
+
+# Helm
+*.tgz
+charts/
+
+# Local development
+.local/
+tmp/
+temp/
+
+# Logs
+*.log
+logs/
+
+# Secrets (никогда не коммитить!)
+secrets/
+*.secret
+*.secrets.yaml
+*.secrets.yml
+
+# Personal documentation (не коммитить)
+myDoc/

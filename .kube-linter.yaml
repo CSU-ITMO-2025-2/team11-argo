@@ -1,0 +1,35 @@
+# =============================================================================
+# Kube-linter Configuration
+# =============================================================================
+# Документация: https://docs.kubelinter.io/
+
+checks:
+  # Включить все проверки
+  addAllBuiltIn: true
+  
+  # Исключить некоторые шумные проверки
+  exclude:
+    # Иногда root необходим
+    - "run-as-non-root"
+    # Для dev окружений это не критично
+    - "no-read-only-root-fs"
+    # ArgoCD требует определенных разрешений
+    - "privilege-escalation-container"
+    
+customChecks:
+  - name: "minimum-replicas"
+    template: "minimum-replicas"
+    params:
+      minReplicas: 1
+      
+  - name: "required-label-app"
+    template: "required-label"
+    params:
+      key: "app"
+      
+ignorePaths:
+  # Игнорируем тестовые файлы
+  - "**/tests/**"
+  - "**/test/**"
+  - "**/*_test.yaml"
+

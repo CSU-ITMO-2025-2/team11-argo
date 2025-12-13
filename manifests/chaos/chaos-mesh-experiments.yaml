@@ -1,0 +1,100 @@
+# =============================================================================
+# Chaos Mesh Experiments для тестирования устойчивости
+# =============================================================================
+# Требуется установленный Chaos Mesh: https://chaos-mesh.org/
+# Установка: helm install chaos-mesh chaos-mesh/chaos-mesh -n chaos-mesh --create-namespace
+# =============================================================================
+
+---
+# Network delay experiment
+apiVersion: chaos-mesh.org/v1alpha1
+kind: NetworkChaos
+metadata:
+  name: network-delay-llamator
+  namespace: team11-chaos
+  labels:
+    app: chaos-experiment
+    experiment-type: network-delay
+spec:
+  action: delay
+  mode: all
+  selector:
+    namespaces:
+      - team11-chaos
+    labelSelectors:
+      app: llamator-mcp
+  delay:
+    latency: "100ms"
+    jitter: "50ms"
+    correlation: "50"
+  duration: "5m"
+  
+---
+# Pod kill experiment  
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: pod-kill-random
+  namespace: team11-chaos
+  labels:
+    app: chaos-experiment
+    experiment-type: pod-kill
+spec:
+  action: pod-kill
+  mode: one
+  selector:
+    namespaces:
+      - team11-chaos
+    labelSelectors:
+      app.kubernetes.io/part-of: team11
+  # Graceful period
+  gracePeriod: 0
+  
+---
+# CPU stress experiment
+apiVersion: chaos-mesh.org/v1alpha1
+kind: StressChaos
+metadata:
+  name: cpu-stress-api-gateway
+  namespace: team11-chaos
+  labels:
+    app: chaos-experiment
+    experiment-type: cpu-stress
+spec:
+  mode: one
+  selector:
+    namespaces:
+      - team11-chaos
+    labelSelectors:
+      app: api-gateway
+  stressors:
+    cpu:
+      workers: 2
+      load: 80
+  duration: "3m"
+  
+---
+# HTTP fault injection
+apiVersion: chaos-mesh.org/v1alpha1
+kind: HTTPChaos
+metadata:
+  name: http-abort-experiment
+  namespace: team11-chaos
+  labels:
+    app: chaos-experiment
+    experiment-type: http-fault
+spec:
+  mode: all
+  selector:
+    namespaces:
+      - team11-chaos
+    labelSelectors:
+      app: api-gateway
+  target: Request
+  port: 8080
+  path: "/api/*"
+  method: GET
+  abort: true
+  percent: 10
+  duration: "2m"
+

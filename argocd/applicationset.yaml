@@ -1,0 +1,59 @@
+# =============================================================================
+# ApplicationSet для автоматического создания приложений
+# =============================================================================
+# App of Apps pattern - один ApplicationSet управляет всеми сервисами
+# =============================================================================
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: team11-services
+  namespace: argocd
+spec:
+  generators:
+    # Генератор на основе списка сервисов
+    - list:
+        elements:
+          - name: llamator-mcp
+            namespace: team11-prod
+            path: manifests/llamator-mcp
+          - name: helm-service
+            namespace: team11-prod
+            path: manifests/helm-service
+          - name: api-gateway
+            namespace: team11-prod
+            path: manifests/api-gateway
+            
+  template:
+    metadata:
+      name: '{{name}}'
+      namespace: argocd
+      labels:
+        app.kubernetes.io/name: '{{name}}'
+        app.kubernetes.io/part-of: team11
+        app.kubernetes.io/managed-by: applicationset
+    spec:
+      project: team11
+      
+      source:
+        repoURL: https://github.com/CSU-ITMO-2025-2/team11-argo.git
+        targetRevision: main
+        path: '{{path}}'
+        
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{namespace}}'
+        
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
+          - PrunePropagationPolicy=foreground
+        retry:
+          limit: 5
+          backoff:
+            duration: 5s
+            factor: 2
+            maxDuration: 3m
+
