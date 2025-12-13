@@ -4,7 +4,7 @@
 
 image:
   repository: ghcr.io/csu-itmo-2025-2/team11-argo/helm-service
-  tag: latest
+  tag: 529e372
   pullPolicy: Always
 
 replicaCount: 1
